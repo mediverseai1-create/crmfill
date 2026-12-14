@@ -36,7 +36,7 @@ export default function Header() {
             <div className="nav-item"><Link href="/customers">Customers</Link></div>
             {drop("Resources", <div><p className="label">Resources</p><ul className="two">{RESOURCES.map((l) => <Item key={l.href} l={l} />)}</ul></div>)}
           </nav>
-          <div className="side"><Link href="/login">Sign in</Link><Link className="btn" href="/book">Book a demo</Link></div>
+          <div className="side"><Link href="/login">Sign in</Link><Link className="btn" href="/signup">Sign up</Link></div>
           <button className="burger" aria-label={mobile ? "Close menu" : "Open menu"} aria-expanded={mobile} onClick={() => { setMobile(!mobile); setSub(""); }}><Icon name={mobile ? "close" : "menu"} size={24} /></button>
         </div>
       </div>
@@ -49,7 +49,7 @@ export default function Header() {
               {["Product", "Solutions"].map((g) => <button key={g} onClick={() => setSub(g)}>{g}<Icon name="right" /></button>)}
               <Link className="row" href="/customers">Customers</Link>
               <button onClick={() => setSub("Resources")}>Resources<Icon name="right" /></button>
-              <div className="bottom"><Link href="/login">Sign in</Link><Link className="btn" href="/book">Book a demo</Link></div>
+              <div className="bottom"><Link href="/login">Sign in</Link><Link className="btn" href="/signup">Sign up</Link></div>
             </>
           )}
         </nav>

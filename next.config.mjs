@@ -2,6 +2,9 @@
 export default {
   poweredByHeader: false,
   turbopack: { root: import.meta.dirname },
+  async redirects() {
+    return [{ source: "/book", destination: "/signup", permanent: false }];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },

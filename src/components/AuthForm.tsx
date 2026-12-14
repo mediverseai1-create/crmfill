@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { Logo } from "./ui";
 
@@ -11,6 +11,8 @@ const ready = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_P
 export default function AuthForm({ mode }: { mode: Mode }) {
   const [msg, setMsg] = useState<{ bad?: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const email = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (mode === "signup" && email.current) email.current.value = sessionStorage.getItem("lead-email") ?? ""; }, [mode]);
   useEffect(() => { if (new URLSearchParams(location.search).get("error")) setMsg({ bad: true, text: "That link has expired or was already used." }); }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -40,7 +42,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
         {!ready && <p className="note bad">Accounts are not available yet: the server has no Supabase settings. See the README.</p>}
         <form className="form" style={{ maxWidth: 360 }} onSubmit={submit}>
           {mode === "signup" && <><label className="field">Your name<input name="name" required maxLength={120} autoComplete="name" /></label><label className="field">Company<input name="company" required maxLength={120} autoComplete="organization" /></label></>}
-          {mode !== "reset" && <label className="field">Work email<input name="email" type="email" required autoComplete="email" /></label>}
+          {mode !== "reset" && <label className="field">Work email<input ref={email} name="email" type="email" required autoComplete="email" /></label>}
           {mode !== "forgot" && <label className="field">Password<input name="password" type="password" required minLength={8} autoComplete={mode === "login" ? "current-password" : "new-password"} /></label>}
           {msg && <p className={`note ${msg.bad ? "bad" : ""}`} role="status">{msg.text}</p>}
           <button className="btn" disabled={busy || !ready}>{busy ? "Please wait..." : COPY[mode][1]}</button>
