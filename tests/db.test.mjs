@@ -24,9 +24,9 @@ before(async () => {
     create table storage.objects (bucket_id text, name text);
     create function storage.foldername(n text) returns text[] language sql as $$ select string_to_array(n,'/') $$;
     grant usage on schema auth, public to anon, authenticated, service_role;
-    alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
   `);
-  await db.exec(readFileSync(new URL("../supabase/migrations/0001_init.sql", import.meta.url), "utf8"));
+  // No default grants are stubbed: the migrations must grant everything themselves.
+  for (const file of ["0001_init.sql", "0002_grants.sql"]) await db.exec(readFileSync(new URL(`../supabase/migrations/${file}`, import.meta.url), "utf8"));
   await db.query("insert into auth.users (id,email,email_confirmed_at) values ($1,'a@x.test',now()),($2,'b@x.test',now())", [A, B]);
   const org = async (u) => (await db.query("select current_org_id o from profiles where id=$1", [u])).rows[0].o;
   orgA = await org(A); orgB = await org(B);
@@ -50,7 +50,7 @@ test("a row cannot point at another workspace's deal", async () => {
 });
 
 test("users cannot change their own plan or join by editing their profile", async () => {
-  await as(A, () => db.query("update subscriptions set plan_id='scale'"));
+  await assert.rejects(as(A, () => db.query("update subscriptions set plan_id='scale'")), /permission denied/);
   assert.equal((await db.query("select plan_id from subscriptions where org_id=$1", [orgA])).rows[0].plan_id, "trial");
   await assert.rejects(as(B, () => db.query("update profiles set current_org_id=$1 where id=$2", [orgA, B])), /row-level security/);
 });
@@ -68,4 +68,14 @@ test("invites are accepted only by the invited, confirmed email", async () => {
   assert.equal((await as(B, () => db.query("select accept_invites() n"))).rows[0].n, 1);
   assert.equal((await as(B, () => db.query("select count(*)::int n from deals"))).rows[0].n, 1);
   assert.equal((await db.query("select current_org_id o from profiles where id=$1", [B])).rows[0].o, orgB, "invite must not switch the current workspace");
+});
+
+test("visitors can read plans and send a lead, and nothing else", async () => {
+  await db.exec("set role anon");
+  try {
+    assert.equal((await db.query("select count(*)::int n from plans")).rows[0].n, 4);
+    await db.query("insert into leads (kind,email) values ('demo','v@x.test')");
+    await assert.rejects(db.query("select * from leads"), /permission denied/);
+    await assert.rejects(db.query("select * from deals"), /permission denied/);
+  } finally { await db.exec("reset role"); }
 });

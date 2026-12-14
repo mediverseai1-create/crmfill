@@ -14,7 +14,7 @@ npm run dev
 Checks: `npm test` (logic and database security rules), `npm run typecheck`, `npm run build`.
 
 ## 1. Supabase
-1. Create a project and run `supabase/migrations/0001_init.sql` once in the SQL editor.
+1. Create a project and run `supabase/migrations/0001_init.sql`, then `0002_grants.sql`, in the SQL editor.
 2. Authentication > URL configuration: set Site URL to your domain and add `https://YOUR_DOMAIN/auth/confirm` (and `http://localhost:3000/auth/confirm`) to Redirect URLs.
 3. Keep "Confirm email" switched on. Invitations rely on a confirmed address.
 4. For real volume, configure your own SMTP sender.
