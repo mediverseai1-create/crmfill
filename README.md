@@ -22,7 +22,9 @@ Checks: `npm test` (logic and database security rules), `npm run typecheck`, `np
 Form submissions (demo, contact) are stored in the `leads` table. No email is sent; check the table.
 
 ## 2. Gemini
-Set `GEMINI_API_KEY`. `GEMINI_MODEL` defaults to `gemini-flash-latest`.
+Set `GEMINI_API_KEY`. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite`; if it is busy the app tries `gemini-3.1-flash-lite` and `gemini-flash-lite-latest`.
+After changing models or keys, rerun the end-to-end check with the server running:
+`node --env-file=.env.local scripts/e2e.mjs` (it creates two temporary users and removes them).
 
 ## 3. Stripe
 The three links in `src/lib/plans.ts` are **test mode** links ($47, $57, $97).
