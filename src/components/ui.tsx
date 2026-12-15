@@ -9,13 +9,15 @@ const PATHS: Record<string, string> = {
 export function Icon({ name, size = 18 }: { name: string; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={PATHS[name] ?? PATHS.fill} /></svg>;
 }
+/** The CRMFill mark: a rounded C holding a check, with speed lines. Height is `size`; width follows. */
 export function Mark({ size = 28 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden="true">
-      <rect width="28" height="28" rx="7" fill="#1e0d40" />
-      <rect x="7" y="7" width="14" height="3.4" rx="1.7" fill="#fff" />
-      <rect x="7" y="12.3" width="10" height="3.4" rx="1.7" fill="#c8f249" />
-      <rect x="7" y="17.6" width="6" height="3.4" rx="1.7" fill="#fff" />
+    <svg width={Math.round((size * 100) / 64)} height={size} viewBox="0 0 100 64" aria-hidden="true">
+      <defs><linearGradient id="mk-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#5a3fd9" /><stop offset="1" stopColor="#8b6cf6" /></linearGradient></defs>
+      <path d="M2 22h22M9 33h15" stroke="#7a5cf0" strokeWidth="4.6" strokeLinecap="round" fill="none" />
+      <path d="M12 44h12" stroke="#2b1154" strokeWidth="4.6" strokeLinecap="round" fill="none" />
+      <path d="M80 11H56a21 21 0 000 42h24" stroke="#2b1154" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d="M57 31l8 9 22-25" stroke="url(#mk-g)" strokeWidth="8.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
     </svg>
   );
 }

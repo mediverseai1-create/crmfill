@@ -11,7 +11,7 @@ Reference: attention.com (audited 2026-12-12). Product built: CRMFill.
 | Solutions | 4 | `/solutions/[slug]` |
 | Customers + stories | 14 | `/customers` (illustrative scenarios, no invented customers) |
 | Comparisons | 8 | `/compare`, `/compare/[slug]` (categories, not named vendors) |
-| Enterprise, security, compliance, partners, careers, contact, book | 7 | same-named routes |
+| Enterprise, security, compliance | 3 | same-named routes (contact, careers, partners and demo booking were removed: sign-up is the single call to action) |
 | Integrations | 178 | `/integrations`, `/integrations/[slug]` (only what really works) |
 | Blog | 254 | `/blog`, `/blog/[slug]` |
 | Salesforce FAQ | 56 | `/crm-faq` |
@@ -65,8 +65,8 @@ No use of the reference's logo, images, videos or wording.
 ## Implementation status
 - [x] Design system, header, mega menus, mobile drill-down, footer
 - [x] Home page, all nine sections
-- [x] Product (12), solutions (4), enterprise, security, consent, about, careers, partners, customers
-- [x] Pricing, comparisons, integrations, blog, docs, playbooks, CRM questions, legal, contact, demo booking
+- [x] Product (12), solutions (4), enterprise, security, consent, about, customers
+- [x] Pricing, comparisons, integrations, blog, docs, playbooks, CRM questions, legal
 - [x] Sign-up, sign-in, password reset, protected routes
 - [x] Dashboard, conversations, deals, follow-ups, scorecards, agents, ask, forecast, reports, integrations, settings, billing, notifications
 - [x] Schema, row level security, storage, usage metering, Stripe webhook, MCP endpoint

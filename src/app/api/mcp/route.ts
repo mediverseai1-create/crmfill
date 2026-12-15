@@ -11,7 +11,7 @@ const TOOLS = [
 
 export async function POST(req: Request) {
   const db = supabaseAdmin();
-  if (!db) return Response.json({ error: "Server is not configured" }, { status: 503 });
+  if (!db) return Response.json({ error: "Service temporarily unavailable" }, { status: 503 });
   const token = req.headers.get("authorization")?.replace(/^Bearer /, "") ?? "";
   const { data: key } = await db.from("api_keys").select("org_id").eq("key_hash", createHash("sha256").update(token).digest("hex")).maybeSingle();
   if (!key) return Response.json({ error: "Invalid API key" }, { status: 401 });

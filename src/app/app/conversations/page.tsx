@@ -16,7 +16,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
       <section className="panel">
         <form className="row"><input className="input" style={{ maxWidth: 280 }} name="q" defaultValue={q} placeholder="Search titles" aria-label="Search titles" /><button className="btn line small">Search</button><a className="btn line small" href="/api/export?type=conversations">Export CSV</a></form>
         {list?.length ? <div className="scroll"><table><thead><tr><th>Title</th><th>Deal</th><th>Type</th><th>Date</th><th>Status</th></tr></thead><tbody>
-          {list.map((c) => <tr key={c.id}><td><Link href={`/app/conversations/${c.id}`}>{c.title}</Link></td><td>{(c.deals as unknown as { name: string } | null)?.name ?? "—"}</td><td>{c.kind}</td><td>{day(c.occurred_at)}</td><td><span className={`tag ${c.status === "ready" ? "good" : c.status === "failed" ? "bad" : ""}`}>{c.status}</span></td></tr>)}
+          {list.map((c) => <tr key={c.id}><td><Link href={`/app/conversations/${c.id}`}>{c.title}</Link></td><td>{(c.deals as unknown as { name: string } | null)?.name ?? "Unlinked"}</td><td>{c.kind}</td><td>{day(c.occurred_at)}</td><td><span className={`tag ${c.status === "ready" ? "good" : c.status === "failed" ? "bad" : ""}`}>{c.status}</span></td></tr>)}
         </tbody></table></div> : <Empty>{q ? "No matches." : "No conversations yet."}</Empty>}
       </section>
     </>

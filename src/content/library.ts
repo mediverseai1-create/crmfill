@@ -6,42 +6,42 @@ export const BLOG: Record<string, Article> = {
     ["Shorten the gap", "Detail fades within hours. An update drafted straight after the call, checked in under a minute, keeps what a Friday afternoon reconstruction loses."],
     ["Keep the evidence", "A value with the buyer's own words beside it can be challenged and corrected. A value without them can only be believed or ignored."],
   ] },
-  "meddic-on-a-first-call": { title: "Using MEDDIC on a first call without interrogating anyone", summary: "Qualification is something you learn, not something you recite.", body: [
+  "meddic-on-a-first-call": { title: "Using MEDDIC on a first call without interrogating anyone", summary: "Qualification is learned in conversation, not recited from a checklist.", body: [
     ["Ask about their week, not your framework", "Questions such as how the team handles this today surface metrics and pain together. Buyers answer stories far more readily than checklists."],
     ["Leave gaps on purpose", "You rarely learn the decision process in one meeting. Recording what is still unknown gives the next call a purpose."],
     ["Name the economic buyer carefully", "Ask who else would want to see the result. It is easier to answer than who controls the budget."],
   ] },
-  "follow-up-emails-that-get-replies": { title: "Follow-up emails that earn a reply", summary: "Short, specific and easy to answer.", body: [
+  "follow-up-emails-that-get-replies": { title: "Follow-up emails that earn a reply", summary: "Short, specific and built to be answered.", body: [
     ["Lead with what they said", "Open with the problem in their words. It shows the message was written for them."],
     ["One next step", "Offer a single action with a date. Several requests tend to get none."],
     ["Send while it is warm", "A plain note today beats a polished one next week."],
   ] },
-  "a-forecast-you-can-explain": { title: "A forecast you can explain", summary: "Simple rules applied consistently beat hidden scoring.", body: [
+  "a-forecast-you-can-explain": { title: "A forecast you can explain", summary: "Published rules applied consistently beat hidden scoring.", body: [
     ["Publish the rule", "If the team knows that commit means late stage and healthy, arguments move from the number to the deals."],
     ["Treat silence as information", "A deal nobody has spoken to for three weeks is not in the same state as the day it was staged."],
     ["Separate judgement from arithmetic", "Let people and models read the signals. Let fixed code add them up."],
   ] },
   "recording-consent-basics": { title: "Recording consent: the habits that keep you safe", summary: "Say it, ask it, note it.", body: [
     ["Say it early", "Mention recording in the invitation and again at the start."],
-    ["Offer an easy no", "Take notes instead if anyone prefers. Trust is worth more than a transcript."],
+    ["Offer a clean opt-out", "Take notes instead if anyone prefers. Trust is worth more than a transcript."],
     ["Know the stricter rule", "When participants are in different places, follow the more demanding law. This is general guidance, not legal advice."],
   ] },
   "handover-without-amnesia": { title: "Sales to success handover without the amnesia", summary: "Carry goals and promises across with the account.", body: [
     ["Write down the why", "The reason they bought matters more during onboarding than the list of features."],
-    ["List every promise", "Dates, integrations and favours offered in passing are what customers remember."],
+    ["List every promise", "Dates, integrations and favors offered in passing are what customers remember."],
     ["Share the source", "Let the success team read the conversation, not only the summary."],
   ] },
 };
 
 export const DOCS: Record<string, Article> = {
   "getting-started": { title: "Getting started", summary: "From sign-up to your first approved field.", body: [
-    ["Create your workspace", "Sign up with your work email and confirm it. A workspace, eight CRM fields and two scorecards are created for you."],
+    ["Create your workspace", "Sign up with your work email and confirm it. A workspace, eight CRM fields and two scorecards are created automatically."],
     ["Add a deal", "Open Deals, add the company, amount and stage, or import a CSV with the columns name, company, contact_email, amount, stage, close_date."],
-    ["Add a conversation", "Open Conversations, then paste a transcript, upload audio or record. Link it to the deal and analyse it."],
+    ["Add a conversation", "Open Conversations, then paste a transcript, upload audio or record. Link it to the deal and analyze it."],
     ["Approve", "Review each suggested value and its quote. Approved values appear on the deal."],
   ] },
   "credits-and-plans": { title: "Credits and plans", summary: "What counts against your allowance.", body: [
-    ["One action, one credit", "Analysing a conversation, asking a question and running an agent each use one credit. Failed requests are refunded."],
+    ["One action, one credit", "Analyzing a conversation, asking a question and running an agent each use one credit. Failed requests are refunded."],
     ["Reset", "Paid plan credits reset monthly. Trial credits do not reset."],
     ["Payment", "Checkout is on Stripe. Your plan changes when Stripe confirms the payment to our server, not when your browser returns."],
   ] },
@@ -65,17 +65,17 @@ export const PLAYBOOKS: Record<string, Article> = {
 };
 
 export const COMPARISONS: Record<string, { title: string; other: string; lede: string; rows: [string, string, string][] }> = {
-  "manual-entry": { title: "manual CRM entry", other: "By hand", lede: "The usual alternative is a rep, a blank form and a fading memory.", rows: [["Time after each call", "Review and approve", "Write it all"], ["Evidence for a value", "Quoted", "Rarely kept"], ["Consistency", "Same fields every time", "Varies by person"], ["Cost", "From $47 a month", "Selling hours"]] },
-  "meeting-note-takers": { title: "meeting note takers", other: "Note takers", lede: "A transcript is a start. Your pipeline still needs updating.", rows: [["Transcript and summary", "Yes", "Usually"], ["CRM field suggestions with quotes", "Yes", "Varies"], ["Deal health and forecast", "Yes", "Not typical"], ["Bot joins the meeting", "No", "Often"]] },
-  "revenue-intelligence-suites": { title: "revenue intelligence suites", other: "Large suites", lede: "Suites go deeper on integrations and analytics. CRMFill is for teams that want to start today.", rows: [["Set-up", "Self-serve", "Often a project"], ["Native CRM sync", "No, CSV", "Commonly yes"], ["Pricing", "Published", "Often on request"], ["Best for", "Small and mid teams", "Large organisations"]] },
-  "spreadsheets": { title: "spreadsheet pipelines", other: "Spreadsheet", lede: "Flexible and free, until nobody trusts it.", rows: [["Updates from conversations", "Suggested", "Typed"], ["Health score", "Calculated", "Build it yourself"], ["Access control", "Per workspace", "Per file"], ["Export", "CSV", "Native"]] },
-  "general-ai-chatbots": { title: "pasting into a chatbot", other: "Chatbot", lede: "Useful once. Hard to repeat across a team.", rows: [["Stored against the deal", "Yes", "No"], ["Same questions every time", "Yes", "If you remember"], ["Quote verification", "Yes", "No"], ["Team access", "Shared workspace", "Copy and paste"]] },
+  "manual-entry": { title: "manual CRM entry", other: "By hand", lede: "The default alternative is a rep, a blank form and a fading memory.", rows: [["Time after each call", "Review and approve", "Write it all"], ["Evidence for a value", "Quoted", "Rarely kept"], ["Consistency", "Same fields every time", "Varies by person"], ["Cost", "From $47 a month", "Selling hours"]] },
+  "meeting-note-takers": { title: "meeting note takers", other: "Note takers", lede: "A transcript is a start. The pipeline still has to be updated.", rows: [["Transcript and summary", "Yes", "Usually"], ["CRM field suggestions with quotes", "Yes", "Varies"], ["Deal health and forecast", "Yes", "Not typical"], ["Bot joins the meeting", "No", "Often"]] },
+  "revenue-intelligence-suites": { title: "revenue intelligence suites", other: "Large suites", lede: "Suites go deeper on integrations and analytics. CRMFill is built for teams that want AI-driven CRM updates live this week.", rows: [["Set-up", "Self-serve", "Often a project"], ["Native CRM sync", "No, CSV", "Commonly yes"], ["Pricing", "Published", "Often on request"], ["Best for", "Teams that want results this week", "Large rollouts with dedicated owners"]] },
+  "spreadsheets": { title: "spreadsheet pipelines", other: "Spreadsheet", lede: "Flexible and free, until the numbers stop being trusted.", rows: [["Updates from conversations", "Suggested", "Typed"], ["Health score", "Calculated", "Build it yourself"], ["Access control", "Per workspace", "Per file"], ["Export", "CSV", "Native"]] },
+  "general-ai-chatbots": { title: "pasting into a chatbot", other: "Chatbot", lede: "Useful once. Impossible to govern across a team.", rows: [["Stored against the deal", "Yes", "No"], ["Same questions every time", "Yes", "If you remember"], ["Quote verification", "Yes", "No"], ["Team access", "Shared workspace", "Copy and paste"]] },
 };
 
 export const INTEGRATIONS: Record<string, { name: string; kind: string; summary: string; steps: string[] }> = {
   zoom: { name: "Zoom", kind: "Recording upload", summary: "Upload the audio or video file Zoom saves.", steps: ["Download the recording from Zoom.", "Add a conversation and attach the file (15 MB or less; the audio-only M4A is smallest)."] },
   "google-meet": { name: "Google Meet", kind: "Recording or browser capture", summary: "Upload a Meet recording or capture the tab.", steps: ["Open the recorder and share the Meet tab with audio.", "Or upload the saved recording."] },
-  "microsoft-teams": { name: "Microsoft Teams", kind: "Recording or browser capture", summary: "Upload a Teams recording or capture Teams on the web.", steps: ["Download the recording, or use the recorder with Teams in a tab.", "Analyse and approve."] },
+  "microsoft-teams": { name: "Microsoft Teams", kind: "Recording or browser capture", summary: "Upload a Teams recording or capture Teams on the web.", steps: ["Download the recording, or use the recorder with Teams in a tab.", "Analyze and approve."] },
   slack: { name: "Slack", kind: "Incoming webhook", summary: "Post agent results to a channel.", steps: ["Create an incoming webhook in Slack.", "Paste the https address under Integrations.", "Tick delivery on an agent."] },
   zapier: { name: "Zapier", kind: "Webhook", summary: "Send agent output to a catch hook.", steps: ["Create a Catch Hook trigger.", "Paste its address under Integrations. The payload has one field, text."] },
   make: { name: "Make", kind: "Webhook", summary: "Start a scenario from agent output.", steps: ["Add a custom webhook module.", "Paste its address under Integrations."] },

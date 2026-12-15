@@ -3,7 +3,7 @@ type Part = { text: string } | { inline_data: { mime_type: string; data: string 
 /** Server-only Gemini call returning JSON that follows `schema`. */
 export async function generateJson<T>(system: string, parts: Part[], schema: object): Promise<T> {
   const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error("AI is not configured yet. Add GEMINI_API_KEY to the server environment.");
+  if (!key) throw new Error("AI analysis is temporarily unavailable.");
   // The preferred model first, then others if it is busy, retired or too slow.
   const models = [...new Set([process.env.GEMINI_MODEL || "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest"])];
   const body = JSON.stringify({

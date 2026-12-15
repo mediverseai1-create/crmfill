@@ -1,11 +1,15 @@
+import { redirect } from "next/navigation";
 import { getContext } from "@/lib/session";
 import { PLANS } from "@/lib/plans";
 import { day } from "../shared";
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ checkout?: string }> }) {
   const { orgId, sub, role } = await getContext();
-  const used = Math.min(100, (sub.credits_used / sub.plans.credits) * 100);
   const link = (url: string) => { const u = new URL(url); u.searchParams.set("client_reference_id", orgId); return u.toString(); };
+  const { checkout } = await searchParams;
+  const want = PLANS.find((p) => p.id === checkout);
+  if (want && role === "owner" && sub.plan_id !== want.id) redirect(link(want.link));
+  const used = Math.min(100, (sub.credits_used / sub.plans.credits) * 100);
   return (
     <>
       <h1>Billing</h1>
@@ -20,7 +24,7 @@ export default async function Page() {
           </div>
         ))}
       </div>
-      <p className="note">Your plan changes only after Stripe confirms the payment to our server. Refresh this page a minute after paying. If it has not changed, contact us with your receipt. To change or cancel an existing subscription, use the link in your Stripe receipt before buying another.</p>
+      <p className="note">Your plan changes only after Stripe confirms the payment to our server. Refresh this page a minute after paying. If it has not changed, check that the payment completed in Stripe. To change or cancel an existing subscription, use the link in your Stripe receipt before buying another.</p>
     </>
   );
 }

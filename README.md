@@ -19,7 +19,7 @@ Checks: `npm test` (logic and database security rules), `npm run typecheck`, `np
 3. Keep "Confirm email" switched on. Invitations rely on a confirmed address.
 4. For real volume, configure your own SMTP sender.
 
-Form submissions (demo, contact) are stored in the `leads` table. No email is sent; check the table.
+The `leads` table remains in the schema for future forms; no public form writes to it today.
 
 ## 2. Gemini
 Set `GEMINI_API_KEY`. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite`; if it is busy the app tries `gemini-3.1-flash-lite` and `gemini-flash-lite-latest`.

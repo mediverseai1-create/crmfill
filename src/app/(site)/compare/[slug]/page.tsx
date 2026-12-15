@@ -26,7 +26,7 @@ export default async function Page({ params }: P) {
         </Band>
         <Spacer />
         <Band className="statement">General descriptions of a category, not claims about any particular vendor.<small>Check the product you are considering.</small></Band>
-        <Band><section className="frow"><div className="txt"><h3>See it on your own call.</h3><p className="dim">Paste one transcript and judge the output yourself.</p></div><div className="streak"><Mock card={{ title: "Your call", rows: [["Fields suggested"], ["Follow-up drafted"], ["Scorecard filled"]] }} /></div></section></Band>
+        <Band><section className="frow"><div className="txt"><h3>Test it on your own call.</h3><p className="dim">Add one transcript and judge the output yourself.</p></div><div className="streak"><Mock card={{ title: "Your call", rows: [["Fields suggested"], ["Follow-up drafted"], ["Scorecard filled"]] }} /></div></section></Band>
         <Spacer />
       </div>
       <Close />

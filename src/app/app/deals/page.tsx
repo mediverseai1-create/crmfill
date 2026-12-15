@@ -25,7 +25,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
           <select className="input" style={{ maxWidth: 180 }} name="stage" defaultValue={stage} aria-label="Stage"><option value="">All stages</option>{STAGES.map((s) => <option key={s}>{s}</option>)}</select>
           <button className="btn line small">Filter</button><a className="btn line small" href="/api/export?type=deals">Export CSV</a></form>
         {deals?.length ? <div className="scroll"><table><thead><tr><th>Deal</th><th>Company</th><th>Amount</th><th>Stage</th><th>Close</th><th>Health</th></tr></thead><tbody>
-          {deals.map((d) => <tr key={d.id}><td><Link href={`/app/deals/${d.id}`}>{d.name}</Link></td><td>{d.company || "—"}</td><td>{money(Number(d.amount))}</td><td>{d.stage}</td><td>{day(d.close_date)}</td><td><Health n={d.health} /></td></tr>)}
+          {deals.map((d) => <tr key={d.id}><td><Link href={`/app/deals/${d.id}`}>{d.name}</Link></td><td>{d.company || "None"}</td><td>{money(Number(d.amount))}</td><td>{d.stage}</td><td>{day(d.close_date)}</td><td><Health n={d.health} /></td></tr>)}
         </tbody></table></div> : <Empty>No deals found.</Empty>}
       </section>
     </>

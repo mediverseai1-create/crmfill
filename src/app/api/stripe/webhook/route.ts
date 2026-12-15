@@ -7,7 +7,7 @@ export async function POST(req: Request) {
   const body = await req.text();
   if (!verifyStripeSignature(body, req.headers.get("stripe-signature"), process.env.STRIPE_WEBHOOK_SECRET ?? "")) return new Response("Bad signature", { status: 400 });
   const db = supabaseAdmin();
-  if (!db) return new Response("Server is not configured", { status: 503 });
+  if (!db) return new Response("Service temporarily unavailable", { status: 503 });
   const event = JSON.parse(body);
   const o = event.data.object;
   const { data: seen } = await db.from("billing_events").select("id").eq("id", event.id).maybeSingle();

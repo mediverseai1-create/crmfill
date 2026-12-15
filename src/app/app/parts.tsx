@@ -114,7 +114,7 @@ export function NewConversation({ orgId, userId, deals }: { orgId: string; userI
         occurred_at: new Date(String(f.get("date")) || Date.now()).toISOString(),
       }).select("id").single();
       if (error) throw new Error("Could not save the conversation.");
-      setStatus("Analysing. This can take a minute...");
+      setStatus("Analyzing. This can take a minute...");
       await post("/api/analyze", { id: data.id }).catch(() => {}); // the detail page shows any failure and offers a retry
       router.push(`/app/conversations/${data.id}`);
     } catch (x) {
@@ -143,7 +143,7 @@ export function NewConversation({ orgId, userId, deals }: { orgId: string; userI
         </>
       )}
       {error && <p className="note bad" role="alert">{error}</p>}
-      <button className="btn" disabled={Boolean(status) || recording}>{status || "Save and analyse (1 credit)"}</button>
+      <button className="btn" disabled={Boolean(status) || recording}>{status || "Save and analyze (1 credit)"}</button>
     </form>
   );
 }

@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="footer wrap">
       <Spacer />
       <div className="band"><div className="gutter" /><div className="body fmain">
-        <div><Logo /><p className="label" style={{ marginTop: 32, lineHeight: 1.6 }}>The call is over.<br />The CRM is done.</p></div>
+        <div><Logo /><p className="label" style={{ marginTop: 32, lineHeight: 1.6 }}>Every conversation analyzed.<br />Every record current.</p></div>
         {FOOTER.map((column, i) => (
           <div key={i}>{column.map((g) => (
             <div key={g.title}><span className="label">{g.title}</span><ul>{g.links.map((l) => <li key={l.href + l.title}><Link href={l.href}>{l.title}</Link></li>)}</ul></div>

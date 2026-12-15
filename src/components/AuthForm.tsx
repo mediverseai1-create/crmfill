@@ -24,14 +24,15 @@ export default function AuthForm({ mode }: { mode: Mode }) {
     const target = /^\/app(\/|$)/.test(next) ? next : "/app";
     const { data, error } =
       mode === "login" ? await auth.signInWithPassword({ email: f.email, password: f.password })
-      : mode === "signup" ? await auth.signUp({ email: f.email, password: f.password, options: { data: { full_name: f.name, company: f.company }, emailRedirectTo: `${origin}/auth/confirm?next=/app` } })
+      : mode === "signup" ? await auth.signUp({ email: f.email, password: f.password, options: { data: { full_name: f.name, company: f.company, plan: new URLSearchParams(location.search).get("plan") ?? undefined }, emailRedirectTo: `${origin}/auth/confirm?next=/app` } })
       : mode === "forgot" ? await auth.resetPasswordForEmail(f.email, { redirectTo: `${origin}/auth/confirm?next=/reset-password` })
       : await auth.updateUser({ password: f.password });
     setBusy(false);
     if (error) return setMsg({ bad: true, text: error.message });
     if (mode === "forgot") return setMsg({ text: "If an account exists for that address, a reset link is on its way." });
     if (mode === "signup" && !(data as { session?: unknown }).session) return setMsg({ text: "Check your email to confirm your address, then sign in." });
-    location.assign(target);
+    const plan = new URLSearchParams(location.search).get("plan");
+    location.assign(plan && /^[a-z]+$/.test(plan) && target === "/app" ? `/app/billing?checkout=${plan}` : target);
   }
 
   return (
@@ -39,7 +40,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
       <div>
         <Link href="/"><Logo /></Link>
         <h2 style={{ fontSize: 32, textAlign: "center" }}>{COPY[mode][0]}</h2>
-        {!ready && <p className="note bad">Accounts are not available yet: the server has no Supabase settings. See the README.</p>}
+        {!ready && <p className="note bad">Sign-in is temporarily unavailable. Please try again shortly.</p>}
         <form className="form" style={{ maxWidth: 360 }} onSubmit={submit}>
           {mode === "signup" && <><label className="field">Your name<input name="name" required maxLength={120} autoComplete="name" /></label><label className="field">Company<input name="company" required maxLength={120} autoComplete="organization" /></label></>}
           {mode !== "reset" && <label className="field">Work email<input ref={email} name="email" type="email" required autoComplete="email" /></label>}
@@ -48,10 +49,10 @@ export default function AuthForm({ mode }: { mode: Mode }) {
           <button className="btn" disabled={busy || !ready}>{busy ? "Please wait..." : COPY[mode][1]}</button>
         </form>
         <p className="dim" style={{ fontSize: 14 }}>
-          {mode === "login" ? <><Link href="/forgot-password">Forgot password?</Link> · <Link href="/signup">Create an account</Link></> : <Link href="/login">Back to sign in</Link>}
+          {mode === "login" ? <><Link href="/forgot-password">Forgot password?</Link> · <Link href="/signup">Sign up</Link></> : <Link href="/login">Back to sign in</Link>}
         </p>
       </div>
-      <div className="night" style={{ display: "grid", placeItems: "center", padding: 48 }}><p style={{ position: "relative", fontSize: 32, maxWidth: 420, lineHeight: 1.25 }}>“Every value comes with the words behind it.”</p></div>
+      <div className="night" style={{ display: "grid", placeItems: "center", padding: 48 }}><p style={{ position: "relative", fontSize: 32, maxWidth: 420, lineHeight: 1.25 }}>“Every value comes with the evidence behind it.”</p></div>
     </div>
   );
 }

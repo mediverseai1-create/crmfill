@@ -43,7 +43,7 @@ export default function Header() {
       {mobile && (
         <nav className="mobile" aria-label="Mobile">
           {sub ? (
-            <><button onClick={() => setSub("")}>← {sub}</button><ul>{groups[sub].map((l) => <li key={l.href}><Link href={l.href}>{l.title}</Link></li>)}</ul></>
+            <><button onClick={() => setSub("")}><span style={{ display: "inline-flex", transform: "rotate(180deg)" }}><Icon name="right" /></span>{sub}</button><ul>{groups[sub].map((l) => <li key={l.href}><Link href={l.href}>{l.title}</Link></li>)}</ul></>
           ) : (
             <>
               {["Product", "Solutions"].map((g) => <button key={g} onClick={() => setSub(g)}>{g}<Icon name="right" /></button>)}

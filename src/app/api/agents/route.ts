@@ -6,7 +6,7 @@ export const POST = (req: Request) => metered(req, async ({ db, orgId, org }, bo
   const { data: agent } = await db.from("agents").select("*").eq("id", body.id).eq("org_id", orgId).single();
   if (!agent) throw new Error("Agent not found");
   const { data: convos } = await db.from("conversations").select("title,occurred_at,analysis,transcript").eq("org_id", orgId).eq("status", "ready").order("occurred_at", { ascending: false }).limit(15);
-  if (!convos?.length) throw new Error("This agent needs at least one analysed conversation.");
+  if (!convos?.length) throw new Error("This agent needs at least one analyzed conversation.");
   const { output } = await generateJson<{ output: string }>(
     `You are the sales agent "${agent.name}". Follow these instructions from the workspace owner:\n${agent.instructions}\nReply in plain text.`,
     [{ text: convos.map((c) => `## ${c.title} (${c.occurred_at.slice(0, 10)})\n${JSON.stringify(c.analysis)}\n${c.transcript.slice(0, 5000)}`).join("\n\n") }],

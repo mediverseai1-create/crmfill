@@ -1,4 +1,4 @@
-// Deterministic pipeline maths. The AI never produces these numbers.
+// Deterministic pipeline math. The AI never produces these numbers.
 export const STAGES = ["discovery", "demo", "proposal", "negotiation", "won", "lost"] as const;
 export type Stage = (typeof STAGES)[number];
 export const STAGE_WEIGHT: Record<Stage, number> = { discovery: 0.1, demo: 0.25, proposal: 0.5, negotiation: 0.7, won: 1, lost: 0 };

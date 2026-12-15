@@ -16,11 +16,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   ]);
   return (
     <>
-      <Link href="/app/deals" className="dim">← Deals</Link>
+      <Link href="/app/deals" className="dim">Back to deals</Link>
       <h1>{deal.name} <Health n={deal.health} /></h1>
       <section className="panel"><DealForm deal={{ ...deal, amount: Number(deal.amount) }} /></section>
       <div className="two-col">
-        <section className="panel"><h2>CRM fields</h2><table><tbody>{fields?.map((f) => <tr key={f.key}><td className="dim">{f.label}</td><td>{deal.fields?.[f.key] || "—"}</td></tr>)}</tbody></table></section>
+        <section className="panel"><h2>CRM fields</h2><table><tbody>{fields?.map((f) => <tr key={f.key}><td className="dim">{f.label}</td><td>{deal.fields?.[f.key] || "Not captured"}</td></tr>)}</tbody></table></section>
         <section className="panel"><h2>Timeline</h2>{convos?.length ? <table><tbody>{convos.map((c) => <tr key={c.id}><td>{day(c.occurred_at)}</td><td><Link href={`/app/conversations/${c.id}`}>{c.title}</Link></td></tr>)}</tbody></table> : <Empty>No conversations linked.</Empty>}</section>
       </div>
       <form action={deleteDeal}><input type="hidden" name="id" value={id} /><button className="btn line small">Delete deal</button></form>

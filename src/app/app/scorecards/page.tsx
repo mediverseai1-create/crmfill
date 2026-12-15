@@ -9,7 +9,7 @@ export default async function Page() {
     db.from("scorecards").select("*").eq("org_id", orgId).order("created_at"),
     db.from("scores").select("id,overall,created_at,conversation_id,conversations(title),scorecards(name)").eq("org_id", orgId).order("created_at", { ascending: false }).limit(50),
   ]);
-  const avg = scores?.length ? (scores.reduce((t, s) => t + Number(s.overall), 0) / scores.length).toFixed(1) : "—";
+  const avg = scores?.length ? (scores.reduce((t, s) => t + Number(s.overall), 0) / scores.length).toFixed(1) : "None yet";
   return (
     <>
       <h1>Scorecards</h1>

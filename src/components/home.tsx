@@ -38,9 +38,9 @@ export function HeroStack() {
 }
 
 const SOLUTION_TABS = [
-  { name: "Revenue Teams", icon: "grid", href: "/solutions/revenue-teams", title: "A pipeline record the whole company can trust.", text: "Dashboards and forecasts are only as honest as the fields underneath. CRMFill drafts each update from what was actually said, and a person signs it off.", point: "No more Friday-afternoon data entry.", cards: [{ title: "Northwind", meta: "Proposal", rows: [["Economic buyer", "Finance director"], ["Next step", "Security review, Tue"]], foot: "Approved" }, { rows: [["Open deals with a next step", "38 of 42"]] }] },
-  { name: "Sales Leaders", icon: "chart", href: "/solutions/sales-leaders", title: "Walk into pipeline review already knowing.", text: "Every deal carries a health score, the risks behind it and the sentences that raised them. Spend the hour deciding, not reconstructing.", point: "Commit and at-risk totals calculated, never guessed.", cards: [{ title: "Quarter view", meta: "Sample", rows: [["Weighted", "$1.21M"], ["Commit", "$840K"], ["At risk", "$230K"]] }, { rows: [["Ridgeway", "Champion silent 16 days"]] }] },
-  { name: "Sales Reps", icon: "user", href: "/solutions/sales-reps", title: "Hang up and the admin is mostly behind you.", text: "Notes, fields and the follow-up email arrive as drafts. Fix a word, approve, and get back to the next conversation.", point: "Your voice, your decision, a lot less typing.", cards: [{ title: "Follow-up draft", meta: "Ready", rows: [["Subject", "Pilot plan and dates"], ["To", "alex@northwind.example"]], foot: "Waiting for you" }] },
+  { name: "Revenue Teams", icon: "grid", href: "/solutions/revenue-teams", title: "A pipeline record the entire company can trust.", text: "Dashboards and forecasts are only as reliable as the fields beneath them. CRMFill drafts each update from what was actually said, and a person signs it off.", point: "Data entry stops being a Friday task.", cards: [{ title: "Northwind", meta: "Proposal", rows: [["Economic buyer", "Finance director"], ["Next step", "Security review, Tue"]], foot: "Approved" }, { rows: [["Open deals with a next step", "38 of 42"]] }] },
+  { name: "Sales Leaders", icon: "chart", href: "/solutions/sales-leaders", title: "Walk into pipeline review already informed.", text: "Every deal carries a health score, the risks behind it and the sentences that raised them. Spend the hour deciding, not reconstructing.", point: "Commit and at-risk totals are calculated, never guessed.", cards: [{ title: "Quarter view", meta: "Sample", rows: [["Weighted", "$1.21M"], ["Commit", "$840K"], ["At risk", "$230K"]] }, { rows: [["Ridgeway", "Champion silent 16 days"]] }] },
+  { name: "Sales Reps", icon: "user", href: "/solutions/sales-reps", title: "Hang up and the admin is already done.", text: "Notes, fields and the follow-up email arrive as drafts. Verify a detail, approve, and move to the next conversation.", point: "Your judgment stays in control. The typing goes away.", cards: [{ title: "Follow-up draft", meta: "Ready", rows: [["Subject", "Pilot plan and dates"], ["To", "alex@northwind.example"]], foot: "Awaiting approval" }] },
 ] satisfies { cards: Card[]; [k: string]: unknown }[];
 
 export function Solutions() {
@@ -51,7 +51,7 @@ export function Solutions() {
       <div className="stabs" role="tablist">{SOLUTION_TABS.map((s, n) => <button key={s.name} role="tab" aria-selected={n === i} aria-label={s.name} onClick={() => setI(n)}><i><Icon name={s.icon} /></i><span className="label">{s.name}</span></button>)}</div>
       <div className="spanel">
         <div className="spanel-copy">
-          <div><h3>{t.title}</h3><p className="sub">{t.text}</p><p>{t.point}</p><Link className="btn" href={t.href}>CRMFill for {t.name}</Link></div>
+          <div><h3>{t.title}</h3><p className="sub">{t.text}</p><p>{t.point}</p><Link className="tlink" href={t.href}>CRMFill for {t.name}<Icon name="right" size={14} /></Link></div>
           <p className="principle">“Nothing is written to a deal until a person approves it.”<small>A product rule, not a setting</small></p>
         </div>
         <div className="spanel-visual">{t.cards.map((c, n) => <Mock key={n} card={c} />)}</div>
@@ -73,7 +73,7 @@ export function Stories() {
     <>
       <div className="quote-row">
         <div className="cell"><p className="q">{s.q}</p><p>{s.who}<br /><span className="label dim">Illustrative scenario</span></p></div>
-        <div className="cell stats">{[s.a, s.b].map(([n, label]) => <div key={label} className="stat cell"><b>{n}</b><span>{label}</span></div>)}<Link className="btn" style={{ width: 264 }} href="/customers">Read the scenarios</Link></div>
+        <div className="cell stats">{[s.a, s.b].map(([n, label]) => <div key={label} className="stat cell"><b>{n}</b><span>{label}</span></div>)}<Link className="tlink" href="/customers">All customer scenarios<Icon name="right" size={14} /></Link></div>
       </div>
       <div className="qtabs" role="tablist">{STORIES.map((x, n) => <button key={x.tab} role="tab" aria-selected={n === i} onClick={() => setI(n)}>{x.tab}</button>)}</div>
     </>
@@ -84,8 +84,8 @@ const TILES = ["Upload MP3", "Upload M4A", "Upload WAV", "Browser recorder", "Pa
 const CATS = [
   { label: "Capture", strong: "Record in the browser, without a bot.", rest: " Or upload files from the recorder you already use.", lit: [0, 1, 2, 3, 6, 7, 8] },
   { label: "CRM", strong: "Bring deals in and take them out.", rest: " CSV moves records to and from the CRM you have.", lit: [9, 10, 17] },
-  { label: "Communication", strong: "Send what matters where people look.", rest: " Agent reports go to Slack; follow-ups open in your mail app.", lit: [11, 18, 19, 20] },
-  { label: "Custom", strong: "Wire it to anything else.", rest: " Webhooks and an MCP server cover the rest.", lit: [12, 13, 14, 15, 16, 23] },
+  { label: "Communication", strong: "Deliver results where the team works.", rest: " Agent reports go to Slack, and follow-ups open in your mail app.", lit: [11, 18, 19, 20] },
+  { label: "Custom", strong: "Connect anything else.", rest: " Webhooks and an MCP server cover the rest.", lit: [12, 13, 14, 15, 16, 23] },
 ];
 export function Board() {
   const [i, setI] = useTicker(CATS.length, 5000);

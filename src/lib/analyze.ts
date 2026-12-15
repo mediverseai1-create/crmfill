@@ -26,7 +26,7 @@ export async function analyzeConversation(ctx: Awaited<ReturnType<typeof getCont
       const { data: file, error } = await db.storage.from("recordings").download(c.audio_path);
       if (error || !file) throw new Error("Could not read the recording");
       parts.push({ inline_data: { mime_type: MIME[c.audio_path.split(".").pop()!.toLowerCase()] ?? "audio/mp3", data: Buffer.from(await file.arrayBuffer()).toString("base64") } });
-      parts.push({ text: "Transcribe the recording in `transcript` with speaker labels, then analyse it." });
+      parts.push({ text: "Transcribe the recording in `transcript` with speaker labels, then analyze it." });
     } else {
       parts.push({ text: `<conversation>\n${c.transcript}\n</conversation>\nReturn an empty string for transcript.` });
     }

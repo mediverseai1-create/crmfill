@@ -21,10 +21,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const deal = c.deals as unknown as { id: string; name: string } | null;
   return (
     <>
-      <Link href="/app/conversations" className="dim">← Conversations</Link>
+      <Link href="/app/conversations" className="dim">Back to conversations</Link>
       <div className="row" style={{ justifyContent: "space-between" }}>
         <div><h1>{c.title}</h1><p className="dim">{c.kind} · {day(c.occurred_at)} · {deal ? <Link href={`/app/deals/${deal.id}`}><u>{deal.name}</u></Link> : "no deal linked"}</p></div>
-        <div className="row"><RunButton url="/api/analyze" body={{ id }} label={c.status === "ready" ? "Analyse again (1 credit)" : "Analyse (1 credit)"} busy="Analysing..." />
+        <div className="row"><RunButton url="/api/analyze" body={{ id }} label={c.status === "ready" ? "Analyze again (1 credit)" : "Analyze (1 credit)"} busy="Analyzing..." />
           <form action={deleteConversation}><input type="hidden" name="id" value={id} /><button className="btn line small">Delete</button></form></div>
       </div>
       {c.error && <p className="note bad">{c.error}</p>}

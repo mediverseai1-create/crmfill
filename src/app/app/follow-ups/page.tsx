@@ -9,7 +9,7 @@ export default async function Page() {
     <>
       <div className="row" style={{ justifyContent: "space-between" }}><h1>Follow-ups</h1><a className="btn line small" href="/api/export?type=follow_ups">Export CSV</a></div>
       <p className="dim">CRMFill never sends email. Save your edits, open the draft in your mail app, then mark it sent.</p>
-      {!data?.length && <Empty>Analyse a conversation to get a draft.</Empty>}
+      {!data?.length && <Empty>Analyze a conversation to get a draft.</Empty>}
       {data?.map((m) => (
         <form key={m.id} action={saveFollowUp} className="panel">
           <input type="hidden" name="id" value={m.id} />

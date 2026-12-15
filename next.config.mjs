@@ -3,7 +3,10 @@ export default {
   poweredByHeader: false,
   turbopack: { root: import.meta.dirname },
   async redirects() {
-    return [{ source: "/book", destination: "/signup", permanent: false }];
+    return [{ source: "/book", destination: "/signup", permanent: false },
+      { source: "/contact-us", destination: "/about", permanent: false },
+      { source: "/partner-program", destination: "/about", permanent: false },
+      { source: "/careers", destination: "/about", permanent: false }];
   },
   async headers() {
     return [{ source: "/(.*)", headers: [
